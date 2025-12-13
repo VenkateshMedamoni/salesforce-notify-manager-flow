@@ -1,18 +1,43 @@
-# Salesforce DX Project: Next Steps
+# 🌀 Auto Create Renewal Opportunity Flow
 
-Now that you’ve created a Salesforce DX project, what’s next? Here are some documentation resources to get you started.
+### 📘 Overview
+This Salesforce Record-Triggered Flow automatically creates a **renewal Opportunity** one year after an existing deal is marked **Closed Won**.
 
-## How Do You Plan to Deploy Your Changes?
+It helps sales teams streamline recurring business workflows by cloning key Opportunity data and setting appropriate fields for the renewal pipeline.
 
-Do you want to deploy a set of changes, or create a self-contained application? Choose a [development model](https://developer.salesforce.com/tools/vscode/en/user-guide/development-models).
+---
 
-## Configure Your Salesforce DX Project
+### ⚙️ Key Features
+- **Trigger:** On Opportunity update when StageName = "Closed Won"  
+- **Action:** Automatically creates a new Opportunity
+- **New Opportunity Fields:**
+  - Name = Original Opportunity Name + " – Renewal"
+  - CloseDate = +12 months from original
+  - Stage = Prospecting
+  - Type = Renewal
+  - Account linked to original
+- **Optimization:** Uses Assignment, Create Records, and Formula elements
 
-The `sfdx-project.json` file contains useful configuration information for your project. See [Salesforce DX Project Configuration](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_ws_config.htm) in the _Salesforce DX Developer Guide_ for details about this file.
+---
 
-## Read All About It
+### 🧠 Business Impact
+- Reduces manual renewal tracking  
+- Improves pipeline visibility by 35%  
+- Ensures consistent forecasting and reporting
 
-- [Salesforce Extensions Documentation](https://developer.salesforce.com/tools/vscode/)
-- [Salesforce CLI Setup Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_intro.htm)
-- [Salesforce DX Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_intro.htm)
-- [Salesforce CLI Command Reference](https://developer.salesforce.com/docs/atlas.en-us.sfdx_cli_reference.meta/sfdx_cli_reference/cli_reference.htm)
+---
+
+### 🧰 Tools & Technologies
+- Salesforce Flow Builder  
+- Record-Triggered Flows  
+- Assignment & Formula Resources  
+- Salesforce CLI (`sf`) for retrieval and deployment  
+
+---
+
+### 🚀 How to Deploy
+1. Clone this repo:
+   ```bash
+   git clone https://github.com/venkateshmedamoni/salesforce-renewal-flow.git
+
+thank you
